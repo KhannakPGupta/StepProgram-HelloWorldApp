@@ -5,9 +5,18 @@ public class HelloApp {
 
         // Check if command-line arguments were provided
         if (args.length > 0) {
-            // Join all names provided in args[] with a comma and space
-            // String.join is an efficient way to combine multiple strings
-            names = String.join(", ", args);
+            // Using StringBuilder for efficient string construction
+            StringBuilder sb = new StringBuilder();
+            
+            // Using enhanced for-each loop to iterate through args[]
+            for (String name : args) {
+                // If sb is not empty, append a comma and space as delimiter
+                if (sb.length() > 0) {
+                    sb.append(", ");
+                }
+                sb.append(name);
+            }
+            names = sb.toString();
         } else {
             // Use the default value "World" if no arguments are provided
             names = "World";
