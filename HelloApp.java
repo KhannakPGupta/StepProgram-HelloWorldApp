@@ -6,17 +6,17 @@ public class HelloApp {
         // Check if command-line arguments were provided
         if (args.length > 0) {
             // Using StringBuilder for efficient string construction
-            StringBuilder sb = new StringBuilder();
+            StringBuilder nameBuilder = new StringBuilder();
             
             // Using enhanced for-each loop to iterate through args[]
             for (String name : args) {
-                // If sb is not empty, append a comma and space as delimiter
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append(name);
+                // Append each name followed by a comma and space
+                nameBuilder.append(name).append(", ");
             }
-            names = sb.toString();
+            
+            // Remove the trailing comma and space using substring
+            // nameBuilder.substring(0, nameBuilder.length() - 2)
+            names = nameBuilder.substring(0, nameBuilder.length() - 2);
         } else {
             // Use the default value "World" if no arguments are provided
             names = "World";
