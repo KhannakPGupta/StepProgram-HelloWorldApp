@@ -5,18 +5,8 @@ public class HelloApp {
 
         // Check if command-line arguments were provided
         if (args.length > 0) {
-            // Using StringBuilder for efficient string construction
-            StringBuilder nameBuilder = new StringBuilder();
-            
-            // Using enhanced for-each loop to iterate through args[]
-            for (String name : args) {
-                // Append each name followed by a comma and space
-                nameBuilder.append(name).append(", ");
-            }
-            
-            // Remove the trailing comma and space using substring
-            // nameBuilder.substring(0, nameBuilder.length() - 2)
-            names = nameBuilder.substring(0, nameBuilder.length() - 2);
+            // Using String.join() method to efficiently concatenate multiple names with a specified delimiter
+            names = String.join(", ", args);
         } else {
             // Use the default value "World" if no arguments are provided
             names = "World";
